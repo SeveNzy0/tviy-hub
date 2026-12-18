@@ -1,5 +1,7 @@
 import { ApiError } from './errors';
 import type { Tokens } from './types';
+import { mockFetch } from './mock/server';
+export const MOCK_API = import.meta.env.VITE_MOCK_API === 'true';
 export const API_BASE = (import.meta.env.VITE_API_BASE_URL || '/api').replace(/\/$/, '');
 const BASE = API_BASE;
 const SESSION_KEY = 'tviy-hub-session';
@@ -43,7 +45,7 @@ async function raw<T>(path: string, init: RequestInit, token?: string): Promise<
     headers.set('Accept', 'application/json');
     if (init.body && !(init.body instanceof FormData)) headers.set('Content-Type', 'application/json');
     if (token) headers.set('Authorization', `Bearer ${token}`);
-    const response = await fetch(`${BASE}${path}`, { ...init, headers, signal: controller.signal });
+    const response = await (MOCK_API ? mockFetch(path, { ...init, headers }) : fetch(`${BASE}${path}`, { ...init, headers, signal: controller.signal }));
     if (response.status === 204) return undefined as T;
     const contentType = response.headers.get('content-type') || '';
     if (!contentType.includes('json')) throw new ApiError(response.ok ? 502 : response.status, '');

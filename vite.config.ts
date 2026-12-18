@@ -3,8 +3,21 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
+  const base = env.VITE_BASE || '/';
   return {
-    plugins: [react()],
+    base,
+    plugins: [
+      react(),
+      {
+        // Source files reference static files as "/assets/...". Prefix them with `base` (needed on GitHub Pages project sites).
+        name: 'prefix-asset-base',
+        enforce: 'pre',
+        transform(code, id) {
+          if (base === '/' || !/src[\\/](assets\.json|App\.tsx|components[\\/]ui\.tsx)$/.test(id.split('?')[0])) return null;
+          return code.replace(/(["'`])\/assets\//g, `$1${base}assets/`);
+        },
+      },
+    ],
     server: {
       port: 5173,
       proxy: {

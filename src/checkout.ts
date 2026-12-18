@@ -1,8 +1,9 @@
 import { api } from './api';
 import type { BookingPayment, Payment } from './api/types';
 
-export const paymentSuccessPath = '/payment/success';
-export const myBookingsPath = '/my-bookings';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+export const paymentSuccessPath = `${base}/payment/success`;
+export const myBookingsPath = `${base}/my-bookings`;
 const storageKey = 'tviy-hub-checkout';
 
 interface Checkout {

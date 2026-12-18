@@ -1,0 +1,34 @@
+{
+  "users": [
+    { "id": 1, "name": "Адміністратор", "phone": "+380991111111", "email": "admin@tviy.hub", "password": "Admin123!", "role": "ADMIN", "emailVerified": true, "blocked": false, "createdAt": "2026-01-10T09:00:00Z" },
+    { "id": 2, "name": "Демо Користувач", "phone": "+380992222222", "email": "user@tviy.hub", "password": "User1234!", "role": "USER", "emailVerified": true, "blocked": false, "createdAt": "2026-02-01T09:00:00Z" }
+  ],
+  "workspaces": [
+    { "id": 1, "name": "Місце 1", "type": "DESK" },
+    { "id": 2, "name": "Місце 2", "type": "DESK" },
+    { "id": 3, "name": "Місце 3", "type": "DESK" },
+    { "id": 4, "name": "Місце 4", "type": "DESK" },
+    { "id": 5, "name": "Місце 5", "type": "DESK" },
+    { "id": 6, "name": "Місце 6", "type": "DESK" },
+    { "id": 7, "name": "Місце 7", "type": "DESK" },
+    { "id": 8, "name": "Місце 8", "type": "DESK" },
+    { "id": 9, "name": "Переговорна кімната", "type": "MEETING_ROOM" }
+  ],
+  "tariffs": [
+    { "id": 1, "workspaceType": "DESK", "bookingType": "HOURLY", "price": 60 },
+    { "id": 2, "workspaceType": "DESK", "bookingType": "HALF_DAY", "price": 200 },
+    { "id": 3, "workspaceType": "DESK", "bookingType": "DAILY", "price": 350 },
+    { "id": 4, "workspaceType": "DESK", "bookingType": "SUBSCRIPTION", "price": 4500 },
+    { "id": 5, "workspaceType": "MEETING_ROOM", "bookingType": "HOURLY", "price": 300 }
+  ],
+  "schedule": { "openTime": "09:00:00", "middayTime": "14:00:00", "closeTime": "19:00:00", "closedDaysOfWeek": ["SATURDAY", "SUNDAY"] },
+  "closedDays": [],
+  "floorplan": null,
+  "gallery": [
+    { "id": 1, "caption": "Зона відпочинку", "contentType": "image/jpeg", "sizeBytes": 0, "url": "/assets/rest-zone.jpg", "createdAt": "2026-01-15T10:00:00Z" },
+    { "id": 2, "caption": "Кухня", "contentType": "image/jpeg", "sizeBytes": 0, "url": "/assets/kitchen.jpg", "createdAt": "2026-01-15T10:00:00Z" }
+  ],
+  "bookings": [],
+  "subscriptions": [],
+  "payments": []
+}

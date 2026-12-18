@@ -211,7 +211,7 @@ export default function App() {
     }} />;
   if (paymentPage || bookingsPage) {
     return <>
-      <header className="container header"><Logo href="/" /><a className="btn outline small" href="/">На головну</a></header>
+      <header className="container header"><Logo href={import.meta.env.BASE_URL} /><a className="btn outline small" href={import.meta.env.BASE_URL}>На головну</a></header>
       <main className={'container checkout-page' + (paymentPage ? ' checkout-result' : '')}>
         <h1>{paymentPage ? 'Результат оплати' : 'Мої бронювання'}</h1>
         {sessionError && <Alert>{sessionError}</Alert>}

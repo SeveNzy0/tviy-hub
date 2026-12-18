@@ -5,7 +5,8 @@ export const HISTORY_PAGE_SIZE = 10;
 const UPCOMING_BATCH_SIZE = 100;
 const json = (method: string, data?: unknown): RequestInit => ({ method, ...(data === undefined ? {} : { body: JSON.stringify(data) }) });
 export function galleryImageUrl(item: Pick<GalleryImageItem, 'id' | 'url'>): string {
-  if (item.url && /^https?:\/\//i.test(item.url)) return item.url;
+  if (item.url && /^(https?:|data:image\/)/i.test(item.url)) return item.url;
+  if (item.url?.startsWith('/')) return `${import.meta.env.BASE_URL}${item.url.slice(1)}`;
   return `${API_BASE}/gallery/${item.id}/image`;
 }
   export const api = {
